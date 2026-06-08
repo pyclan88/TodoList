@@ -1,4 +1,4 @@
-package ru.pyclan.todolist.ui.theme
+package ru.pyclan.todolist.presentation.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

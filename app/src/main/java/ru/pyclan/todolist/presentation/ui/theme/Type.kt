@@ -1,4 +1,4 @@
-package ru.pyclan.todolist.ui.theme
+package ru.pyclan.todolist.presentation.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
