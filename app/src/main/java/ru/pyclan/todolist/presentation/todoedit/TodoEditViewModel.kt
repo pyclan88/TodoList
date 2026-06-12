@@ -18,8 +18,8 @@ class TodoEditViewModel @Inject constructor(
 ) : ViewModel() {
     private val todoId: Int? = savedStateHandle["todoId"]
 
-    private val _state = MutableStateFlow<TodoEditsState>(TodoEditsState.Loading)
-    val state: StateFlow<TodoEditsState> = _state
+    private val _state = MutableStateFlow<TodoEditState>(TodoEditState.Loading)
+    val state: StateFlow<TodoEditState> = _state
 
     init {
         if (todoId == null) {
@@ -31,7 +31,7 @@ class TodoEditViewModel @Inject constructor(
 
     fun onTextChange(newText: String) {
         _state.update { current ->
-            if (current is TodoEditsState.Content) {
+            if (current is TodoEditState.Content) {
                 current.copy(currentText = newText)
             } else {
                 current
@@ -41,7 +41,7 @@ class TodoEditViewModel @Inject constructor(
 
     fun saveTodo() {
         val current = _state.value
-        if (current !is TodoEditsState.Content) return
+        if (current !is TodoEditState.Content) return
 
         val textToSave = current.currentText
 
@@ -63,7 +63,7 @@ class TodoEditViewModel @Inject constructor(
     }
 
     private fun createNewTodo() {
-        _state.value = TodoEditsState.Content(
+        _state.value = TodoEditState.Content(
             todoId = null,
             originalText = "",
             currentText = ""
@@ -78,7 +78,7 @@ class TodoEditViewModel @Inject constructor(
 
             val item = mockTodo
 
-            _state.value = TodoEditsState.Content(
+            _state.value = TodoEditState.Content(
                 todoId = todoId,
                 originalText = item.text,
                 currentText = item.text

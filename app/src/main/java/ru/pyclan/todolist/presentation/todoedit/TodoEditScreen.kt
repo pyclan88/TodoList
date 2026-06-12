@@ -22,7 +22,7 @@ import ru.pyclan.todolist.presentation.ui.theme.TodoListTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TodoEditsScreen(
+fun TodoEditScreen(
     text: String,
     canSave: Boolean,
     onTextChange: (String) -> Unit,
@@ -83,9 +83,9 @@ fun TodoEditsScreen(
 
 @Preview(showBackground = true)
 @Composable
-fun TodoEditsScreenPreview() {
+fun TodoEditScreenPreview() {
     TodoListTheme {
-        TodoEditsScreen(
+        TodoEditScreen(
             text = "abracadabra",
             canSave = true,
             onTextChange = {},
