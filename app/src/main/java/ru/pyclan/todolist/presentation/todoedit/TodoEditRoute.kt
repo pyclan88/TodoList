@@ -16,13 +16,13 @@ fun TodoEditRoute(
     val state = viewModel.state.collectAsState()
 
     when (val value = state.value) {
-        is TodoEditsState.Error -> ErrorScreen(
+        is TodoEditState.Error -> ErrorScreen(
             modifier = modifier,
             message = value.message
         )
 
-        is TodoEditsState.Loading -> LoadingScreen(modifier = modifier)
-        is TodoEditsState.Content -> TodoEditsScreen(
+        is TodoEditState.Loading -> LoadingScreen(modifier = modifier)
+        is TodoEditState.Content -> TodoEditScreen(
             modifier = modifier,
             text = value.currentText,
             canSave = value.currentText.isNotBlank() && value.originalText != value.currentText && !value.isSaving,

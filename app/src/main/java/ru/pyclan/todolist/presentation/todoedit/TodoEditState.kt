@@ -1,12 +1,12 @@
 package ru.pyclan.todolist.presentation.todoedit
 
-sealed interface TodoEditsState {
-    data object Loading : TodoEditsState
+sealed interface TodoEditState {
+    data object Loading : TodoEditState
     data class Content(
         val todoId: Int?,
         val originalText: String,
         val currentText: String,
         val isSaving: Boolean = false
-    ) : TodoEditsState
-    data class Error(val message: String) : TodoEditsState
+    ) : TodoEditState
+    data class Error(val message: String) : TodoEditState
 }
